@@ -1,0 +1,7 @@
+.nft-card .overlay {
+  opacity: 0;
+}
+
+.nft-card:hover .overlay {
+  opacity: 1;
+}

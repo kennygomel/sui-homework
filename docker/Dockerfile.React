@@ -1,0 +1,15 @@
+FROM node:lts-alpine
+
+ARG APP_NAME
+ENV APP_NAME ${APP_NAME}
+ENV NX_DAEMON true
+
+WORKDIR /app
+
+COPY ../.. .
+
+RUN npm ci --legacy-peer-deps
+
+RUN npx nx run @sui-homework/${APP_NAME}:build-deps
+
+CMD npx nx serve ${APP_NAME}

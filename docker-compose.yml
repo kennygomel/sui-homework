@@ -1,0 +1,37 @@
+name: sui-homework
+services:
+  api:
+    build:
+      context: ./
+      dockerfile: docker/Dockerfile.NestJS
+      args:
+        APP_NAME: api
+    container_name: sui-homework-api
+    env_file: .env
+    ports:
+      - 3000:3000
+    restart: always
+    volumes:
+      - ./:/app
+      - api-data:/app/node_modules
+
+  app:
+    build:
+      context: ./
+      dockerfile: docker/Dockerfile.React
+      args:
+        APP_NAME: app
+    container_name: sui-homework-app
+    depends_on:
+      api:
+        condition: service_started
+    ports:
+      - 4200:4200
+    restart: always
+    volumes:
+      - ./:/app
+      - app-data:/app/node_modules
+
+volumes:
+  api-data:
+  app-data:
